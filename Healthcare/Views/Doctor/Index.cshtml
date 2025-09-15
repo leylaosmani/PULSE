@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Healthcare.Models.Doctor>
+
+
+@{
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+    ViewBag.Title = "Doctors";
+}
+
+<h2 class="mb-4" style="text-align: center;">Meet our Doctors</h2>
+
+<img src="@Url.Content("~/Images/Doctors.jpg")" alt="Banner"
+     style="width: 100%; height: auto; object-fit: cover; border-radius: 8px;" />
+<br />
+<br />
+<div class="mb-4">
+    <input type="text" id="searchQuery" class="form-control" placeholder="Search by name, email, or specialization..." />
+</div>
+
+<div class="doctor-grid">
+    @foreach (var doctor in Model)
+    {
+        <div class="doctor-card">
+            <h5 class="card-title"><strong>@doctor.FullName </strong></h5>
+            <p class="card-text"><strong>Email:</strong> @doctor.Email </p>
+            <p class="card-text"><strong>Phone Number:</strong> @doctor.PhoneNumber </p>
+            <p class="card-text"><strong>Specialization:</strong> @doctor.Specialization</p>
+            <p class="card-text"><strong>Qualifications:</strong> @doctor.Qualifications</p>
+            <p class="card-text"><strong>YearsOfExperience:</strong> @doctor.YearsOfExperience</p>
+            <div class="mt-3">
+                @Html.ActionLink("Details", "Details", new { id = doctor.DoctorId }, new { @class = "btn btn-sm btn-outline-info" })
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#searchQuery").on("input", function () {
+                var query = $(this).val();
+
+                $.ajax({
+                    url: '@Url.Action("Search", "Doctor")',
+                    data: { query: query },
+                    success: function (result) {
+                        $(".doctor-grid").html(result);
+                    }
+                });
+            });
+        });
+    </script>
+}

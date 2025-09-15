@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Pulse </title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg" style="background-color: aliceblue;">
+        <div class="container">
+            @Html.ActionLink("PULSE", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+
+                    <li>@Html.ActionLink("Search for Patients", "Index", "Patient", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Meet the Doctors", "Index", "Doctor", null, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Book Appointment", "Create", "Appointment", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Set Availability", "Create", "Availability", new { area = "" }, new { @class = "nav-link" })</li>
+
+                </ul>
+            </div>
+            <div class="d-flex">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 0.9rem;">
+                            Account
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                @Html.ActionLink("Doctor Login", "Login", "Doctor", null, new { @class = "dropdown-item" })
+                            </li>
+                            <li>
+                                @Html.ActionLink("Patient Login", "Login", "Patient", null, new { @class = "dropdown-item" })
+                            </li>
+                            <li>
+                                @Html.ActionLink("Patients Register Here", "Register", "Patient", null, new { @class = "dropdown-item" })
+                            </li>
+                            <li>
+                                @Html.ActionLink("Doctors Register Here", "Register", "Doctor", null, new { @class = "dropdown-item" })
+                            </li>
+                            <li>
+                                @Html.ActionLink("Logout", "Logout", "Patient", new { area = "" }, new { @class = "dropdown-item text-danger" })
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            </div>
+
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - PULSE</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

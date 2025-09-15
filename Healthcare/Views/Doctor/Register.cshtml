@@ -1,0 +1,64 @@
+﻿@model Healthcare.Models.Doctor
+
+@{
+    ViewBag.Title = "Doctor Register";
+}
+
+<h2>Doctor Registration</h2>
+
+@using (Html.BeginForm("Register", "Doctor", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FullName, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.PhoneNumber, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", type = "tel" })
+        @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Specialization, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.Specialization, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Specialization, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Qualifications, new { @class = "control-label" })
+        @Html.TextAreaFor(m => m.Qualifications, new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(m => m.Qualifications, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.YearsOfExperience, new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.YearsOfExperience, new { @class = "form-control", type = "number", min = "0" })
+        @Html.ValidationMessageFor(m => m.YearsOfExperience, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label for="plainPassword" class="control-label">Password</label>
+        <input type="password" name="plainPassword" id="plainPassword" class="form-control" required />
+        @if (ViewBag.PasswordError != null)
+        {
+            <span class="text-danger">@ViewBag.PasswordError</span>
+        }
+    </div>
+
+    @Html.HiddenFor(m => m.Role, new { Value = "Doctor" })
+    <br />
+    <button type="submit" class="btn btn-primary">Register</button>
+}
+
+
+

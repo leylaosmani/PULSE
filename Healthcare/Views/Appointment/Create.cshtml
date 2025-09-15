@@ -1,0 +1,60 @@
+﻿@model Healthcare.Models.Appointment
+
+@{
+    ViewBag.Title = "Book Appointment";
+}
+
+<h2>Book an Appointment</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mt-4">
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", type = "email" })
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.PhoneNumber, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.PhoneNumber, new { @class = "form-control", type = "tel" })
+            @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.AppointmentDate, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.AppointmentDate, new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(model => model.AppointmentDate, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.AppointmentTime, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.AppointmentTime, new { @class = "form-control", type = "time" })
+            @Html.ValidationMessageFor(model => model.AppointmentTime, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Notes, htmlAttributes: new { @class = "form-label" })
+            @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", rows = 4 })
+            @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mt-4">
+            <input type="submit" value="Book Appointment" class="btn btn-primary" />
+            @Html.ActionLink("Back to Home", "Index", "Home", new { area = "" }, new { @class = "btn btn-secondary ms-2" })
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

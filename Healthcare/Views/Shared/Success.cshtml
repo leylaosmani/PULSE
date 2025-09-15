@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Success";
+}
+
+<div class="container mt-5 text-center">
+    <div class="alert alert-success p-5 shadow">
+        <h1 class="display-4">Success!</h1>
+        <p class="lead mt-3">Your action was completed successfully.</p>
+
+        <div class="mt-4">
+            @Html.ActionLink("Go to Home", "Index", "Home", new { area = "" }, new { @class = "btn btn-primary me-2" })
+          
+        </div>
+    </div>
+</div>
+

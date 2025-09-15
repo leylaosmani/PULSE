@@ -1,0 +1,22 @@
+﻿@model Healthcare.Models.Doctor
+
+@{
+    ViewBag.Title = "Doctor Sign Up Successful";
+}
+
+<h2>Sign Up Successful</h2>
+
+<p>Thank you for registering as a doctor! Here are your details:</p>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Full Name:</strong> @Model.FullName</li>
+    <li class="list-group-item"><strong>Email:</strong> @Model.Email</li>
+    <li class="list-group-item"><strong>Phone Number:</strong> @Model.PhoneNumber</li>
+    <li class="list-group-item"><strong>Specialization:</strong> @Model.Specialization</li>
+    <li class="list-group-item"><strong>Qualifications:</strong> @Model.Qualifications</li>
+    <li class="list-group-item"><strong>Years of Experience:</strong> @Model.YearsOfExperience</li>
+</ul>
+<br />
+<a href="@Url.Action("Register", "Doctor")" class="btn btn-primary">New Doctor Sign Up</a> 
+<a href="@Url.Action("Login", "Doctor")" class="btn btn-primary">Login</a>
+
